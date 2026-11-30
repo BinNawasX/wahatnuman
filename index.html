@@ -276,7 +276,7 @@ footer .brand{font-size:24px}
     <div class="sec-head" style="margin-bottom:18px"><h2>اختر يومك</h2></div>
     <p class="note" id="breaknote" hidden></p>
     <div class="days" id="days" role="listbox" aria-label="الأيام"></div>
-    <div class="legend"><span><i class="lw"></i>نهاية الأسبوع</span><span><i class="lb"></i>إجازة الخريف</span></div>
+    <div class="legend"><span><i class="lw"></i>نهاية الأسبوع</span><span><i class="lb"></i>إجازة منتصف السنة</span></div>
     <p class="picked" id="picked"></p>
   </div>
 </section>
@@ -460,20 +460,20 @@ var now=new Date(Date.now()+3*3600*1000),base=Date.UTC(now.getUTCFullYear(),now.
 var days=$('days'),picked=null;
 // Real bookings only, from the owner (YYYY-MM-DD). Never mark a free day as booked.
 var BOOKED=[];
-var BREAK_START=Date.UTC(2026,10,20),BREAK_END=Date.UTC(2026,10,28);
+var BREAK_START=Date.UTC(2027,0,7),BREAK_END=Date.UTC(2027,0,16);
 for(var k=0;k<41;k++){
   var d=new Date(base+k*86400000),t=d.getTime();
   var name=k===0?'اليوم':(k===1?'بكرة':DN[d.getUTCDay()]);
   var full=DN[d.getUTCDay()]+' '+d.getUTCDate()+' '+MN[d.getUTCMonth()];
   var wk=d.getUTCDay()===4||d.getUTCDay()===5,br=t>=BREAK_START&&t<=BREAK_END,bk=BOOKED.indexOf(d.toISOString().slice(0,10))>-1;
   var b=document.createElement('button');b.type='button';b.className='day'+(bk?' full':'');if(bk){b.disabled=true;b.setAttribute('aria-disabled','true')}b.setAttribute('role','option');b.dataset.full=full;
-  b.innerHTML='<b>'+name+'</b><span class="n">'+d.getUTCDate()+'</span><span class="m">'+MN[d.getUTCMonth()]+'</span>'+(bk?'<span class="tag x">محجوز</span>':(br?'<span class="tag">إجازة الخريف</span>':(wk?'<span class="tag w">نهاية الأسبوع</span>':'')));
+  b.innerHTML='<b>'+name+'</b><span class="n">'+d.getUTCDate()+'</span><span class="m">'+MN[d.getUTCMonth()]+'</span>'+(bk?'<span class="tag x">محجوز</span>':(br?'<span class="tag">إجازة منتصف السنة</span>':(wk?'<span class="tag w">نهاية الأسبوع</span>':'')));
   days.appendChild(b);
 }
 var left=Math.round((BREAK_START-base)/86400000),bn=$('breaknote');
-if(left>1){bn.innerHTML='إجازة الخريف تبدأ <b>الجمعة 20 نوفمبر</b>، احجز يومك بدري';bn.hidden=false}
-else if(left===1){bn.innerHTML='إجازة الخريف تبدأ <b>بكرة</b>، احجز يومك الحين';bn.hidden=false}
-else if(base<=BREAK_END){bn.innerHTML='إجازة الخريف <b>الحين</b> لين السبت 28 نوفمبر';bn.hidden=false}
+if(left>1){bn.innerHTML='إجازة منتصف السنة تبدأ <b>الخميس 7 يناير</b>، احجز يومك بدري';bn.hidden=false}
+else if(left===1){bn.innerHTML='إجازة منتصف السنة تبدأ <b>بكرة</b>، احجز يومك الحين';bn.hidden=false}
+else if(base<=BREAK_END){bn.innerHTML='إجازة منتصف السنة <b>الحين</b> لين السبت 16 يناير';bn.hidden=false}
 days.addEventListener('click',function(e){
   var b=e.target.closest('.day');if(!b||b.disabled)return;
   [].forEach.call(days.children,function(x){x.classList.remove('on');x.setAttribute('aria-selected','false')});
@@ -484,9 +484,13 @@ days.addEventListener('click',function(e){
 
 /* WhatsApp: no message without a day (the owner does not want "which days are free?" messages).
    Until a day is picked every booking button is grey, says «اختر يومك أول» and scrolls to the days.
-   ?src=snap (Snapchat), ?src=google (Google search), ?src=gdg (Google picture ads) tells which ad brought the booking */
+   ?src=snap (Snapchat), ?src=google (Google search), ?src=gdg (Google picture ads) tells which ad brought the booking.
+   &ad= names the picture ad in the winter A/B test (w-sahra, w-pool, w-jamea, w-break); it goes in the message and the Google tap label */
 var SRC=(Q.get('src')||'').toLowerCase();
 var SEEN={snap:'شفت إعلانكم في سناب',google:'شفت إعلانكم في قوقل',gdg:'شفت إعلانكم'}[SRC]||'شفت موقعكم';
+var AD=(Q.get('ad')||'').toLowerCase();
+var ADSEEN={'w-sahra':'شفت إعلان سهرة الشتاء','w-pool':'شفت إعلان المسبح الداخلي','w-jamea':'شفت إعلان جمعة الشتاء','w-break':'شفت إعلان إجازة منتصف السنة'};
+if(SRC==='gdg'&&ADSEEN[AD])SEEN=ADSEEN[AD];
 function msg(part){return 'السلام عليكم، '+SEEN+' وأبي أحجز في واحة نعمان'+(part?' ('+part+')':'')+' يوم '+picked}
 function setLinks(){[].forEach.call(document.querySelectorAll('[data-wa]'),function(a){
   var t=a.querySelector('span')||a;if(!a.dataset.label)a.dataset.label=t.textContent;
@@ -512,7 +516,7 @@ if(TRACK.snapPixel){(function(e,t,n){if(e.snaptr)return;var a=e.snaptr=function(
 if(TRACK.gads){var gs=document.createElement('script');gs.async=true;gs.src='https://www.googletagmanager.com/gtag/js?id='+TRACK.gads;document.head.appendChild(gs);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',TRACK.gads)}
 function tapped(how){
   try{if(TRACK.snapPixel)snaptr('track',TRACK.snapEvent,{description:how})}catch(x){}
-  try{if(TRACK.gads&&TRACK.gadsLabel)gtag('event','conversion',{send_to:TRACK.gads+'/'+TRACK.gadsLabel,transport_type:'beacon',event_label:how})}catch(x){}
+  try{if(TRACK.gads&&TRACK.gadsLabel)gtag('event','conversion',{send_to:TRACK.gads+'/'+TRACK.gadsLabel,transport_type:'beacon',event_label:how+(AD?':'+AD:'')})}catch(x){}
 }
 document.addEventListener('click',function(e){
   if(e.target.closest('[data-wa]:not(.off)'))tapped('whatsapp');
