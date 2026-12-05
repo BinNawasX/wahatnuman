@@ -109,6 +109,23 @@ section{padding:88px 0}
 .am b{font-family:var(--head);font-size:18px;font-weight:600;line-height:1.3}
 @media (max-width:900px){.am-grid{grid-template-columns:1fr 1fr}}
 
+/* the two sections: stacked on phones, side by side from 760px */
+.secs{display:grid;gap:18px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0}
+.sec-pics{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;height:230px;border:0;padding:0;background:none;cursor:pointer;width:100%}
+.sec-pics span{position:relative;overflow:hidden;display:block}
+.sec-pics span:first-child{grid-row:span 2}
+.sec-pics em{position:absolute;inset:0;display:grid;place-items:center;background:rgba(20,17,13,.55);color:#fff;font:600 15px var(--body);font-style:normal}
+.sec-num{position:absolute;top:10px;inset-inline-start:10px;z-index:2;background:var(--gold);color:#1d1405;font:700 13px var(--body);padding:3px 11px;border-radius:99px}
+.sec-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:12px}
+.sec-body h3{font-size:24px;margin:0}
+.sec-body .chips{margin:0}
+.sec-actions{display:flex;gap:10px}
+.sec-actions .btn{flex:1 1 0;padding:13px 10px}
+@media (min-width:760px){.secs{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.sec-pics{height:320px}.sec-body{padding:22px 24px 24px}.sec-body h3{font-size:28px}}
+/* hero: which section each photo is from */
+.hero-lines span{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.hero-lines .sec-tag{font:700 13px var(--body);color:#1d1405;background:var(--gold);padding:3px 12px;border-radius:99px;text-shadow:none;line-height:1.6}
 /* gallery */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .tab{border:1.5px solid var(--outline);background:transparent;color:var(--ink);border-radius:999px;padding:9px 18px;font:600 15px var(--body);cursor:pointer}
@@ -234,6 +251,7 @@ footer .brand{font-size:24px}
       <span>واحة نعمان</span>
     </a>
     <nav class="nav">
+      <a href="#sections">القسمين</a>
       <a href="#prices">الأسعار</a>
       <a href="#pick">الأيام</a>
       <a href="#gallery">الصور</a>
@@ -254,13 +272,20 @@ footer .brand{font-size:24px}
       <p class="lead">استراحة من قسمين بمسبح داخلي، مجلس خارجي، فرن حطب وألعاب أطفال</p>
       <div class="hero-cta">
         <a class="btn btn-wa" data-wa href="https://wa.me/966531484424"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.27-.2-.57-.34m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41Z"/></svg><span>احجز على واتساب</span></a>
-        <a class="btn btn-ghost" href="#gallery">كل الصور</a>
+        <a class="btn btn-ghost" href="#sections">القسمين</a>
       </div>
     </div>
   </div>
 </section>
 
-<section id="prices">
+<section id="sections">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:22px"><h2>القسمين</h2></div>
+    <div class="secs" id="secs"></div>
+  </div>
+</section>
+
+<section id="prices" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head"><h2>أسعار الشتاء</h2></div>
     <div class="prices">
@@ -291,7 +316,7 @@ footer .brand{font-size:24px}
 <section id="gallery">
   <div class="wrap">
     <div class="sec-head"><h2>الصور</h2></div>
-    <div class="filters" id="filters"></div>
+    <div class="filters" id="filters" role="tablist"></div>
     <div class="bento" id="bento"></div>
     <div class="gal-foot"><button class="btn btn-line" id="allBtn" type="button"></button></div>
   </div>
@@ -361,46 +386,32 @@ footer .brand{font-size:24px}
 var PHONE='966531484424';
 var $=function(id){return document.getElementById(id)};
 
-/* Photos: name, kind, focal point x/y, caption */
-var P=[
- ['pool-night','pool',50,60,'المسبح الداخلي'],
- ['palm-majlis','out',50,60,'مجلس النخيل'],
- ['villa-night','out',38,55,'الساحة بالليل'],
- ['villa-majlis','in',58,55,'المجلس'],
- ['daybed','out',60,60,'الكنبة'],
- ['tent-majlis','out',42,55,'المجلس الخارجي'],
- ['pool-lounge','pool',35,60,'جانب المسبح'],
- ['terrace-day','out',30,55,'فرن الحطب'],
- ['garden-swing','kids',20,60,'المراجيح'],
- ['villa-courtyard','out',42,50,'الساحة بالنهار'],
- ['football','kids',50,55,'الملعب'],
- ['villa-living','in',50,55,'الصالة'],
- ['garden-hill','out',50,55,'الحديقة'],
- ['garden-majlis','in',50,55,'المجلس الداخلي'],
- ['outdoor-kitchen','out',45,55,'المطبخ الخارجي'],
- ['villa-day','out',45,50,'الاستراحة'],
- ['oven-stage','out',50,55,'جلسة الفرن'],
- ['garden-majlis-blue','in',50,50,'مجلس الضيوف'],
- ['terrace-night','out',45,55,'الجلسة بالليل'],
- ['villa-kitchen','in',40,55,'المطبخ'],
- ['garden-living','in',45,55,'الصالة'],
- ['garden-lounge','in',58,55,'التلفاز'],
- ['garden-entrance','out',35,55,'المدخل'],
- ['garden-kitchen','in',50,55,'المطبخ'],
- ['villa-bedroom','in',68,55,'غرفة النوم'],
- ['garden-bedroom','in',55,55,'غرفة النوم'],
- ['villa-majlis-wide','in',45,55,'المجلس']
+/* Photos by section. Sorted from the photographer's file numbers: 101744 to 101770 is section one
+   (red-roof house, pool with fountains), 101771 to 101824 is section two (garden, outdoor majlis, blue pool).
+   pool-blue is section two's pool from the previous site (same room as photo 101772). */
+var SEC=[
+ {id:1,name:'القسم الأول',chips:['مسبح بنوافير','مجلس','صالة','مطبخ','غرفة نوم','فرن حطب'],pics:[
+  ['pool-night',50,60,'المسبح'],['villa-majlis',58,55,'المجلس'],['villa-night',38,55,'الساحة بالليل'],
+  ['pool-lounge',35,60,'جانب المسبح'],['terrace-day',30,55,'فرن الحطب'],['villa-courtyard',42,50,'الساحة بالنهار'],
+  ['villa-day',45,50,'المبنى والمسبح'],['terrace-night',45,55,'الجلسة بالليل'],['villa-living',50,55,'الصالة'],
+  ['villa-kitchen',40,55,'المطبخ'],['villa-majlis-wide',45,55,'المجلس'],['villa-bedroom',68,55,'غرفة النوم']]},
+ {id:2,name:'القسم الثاني',chips:['مسبح داخلي','مجالس خارجية','مجلس داخلي','مطبخ خارجي','ملعب كرة','ألعاب أطفال','غرفة نوم'],pics:[
+  ['palm-majlis',50,60,'مجلس النخيل'],['pool-blue',50,60,'المسبح'],['tent-majlis',42,55,'المجلس الخارجي'],
+  ['daybed',60,60,'الكنبة'],['garden-swing',20,60,'المراجيح'],['football',50,55,'الملعب'],
+  ['garden-hill',50,55,'الحديقة'],['oven-stage',50,55,'جلسة الفرن'],['outdoor-kitchen',45,55,'المطبخ الخارجي'],
+  ['garden-majlis',50,55,'المجلس الداخلي'],['garden-majlis-blue',50,50,'مجلس الضيوف'],['garden-living',45,55,'الصالة'],
+  ['garden-lounge',58,55,'التلفاز'],['garden-kitchen',50,55,'المطبخ'],['garden-entrance',35,55,'المدخل'],['garden-bedroom',55,55,'غرفة النوم']]}
 ];
-/* Hero: 8 photos, one short line each, changes every 2 seconds. Pool first. */
+/* Hero: 8 photos alternating the two sections, each with its section and a short line. Changes every 2 seconds. */
 var HERO=[
- ['pool-night',50,62,'مسبح داخلي','pool'],
- ['palm-majlis',50,60,'مجلس تحت النخيل','majlis'],
- ['villa-night',36,55,'أنوار الليل','garden'],
- ['villa-majlis',58,55,'مجلس للعائلة','majlis'],
- ['daybed',60,60,'سهرة هادئة','garden'],
- ['terrace-day',28,55,'فرن حطب وجبال','majlis'],
- ['tent-majlis',42,55,'مجلس للمناسبات','majlis'],
- ['garden-swing',18,60,'ألعاب للأطفال','garden']
+ ['pool-night',50,62,'مسبح بنوافير','pool',1],
+ ['palm-majlis',50,60,'مجلس تحت النخيل','majlis',2],
+ ['villa-night',36,55,'أنوار الليل','garden',1],
+ ['pool-blue',50,60,'مسبح داخلي','pool',2],
+ ['villa-majlis',58,55,'مجلس للعائلة','majlis',1],
+ ['tent-majlis',42,55,'مجلس للمناسبات','majlis',2],
+ ['terrace-day',28,55,'فرن حطب وجبال','majlis',1],
+ ['garden-swing',18,60,'ألعاب للأطفال','garden',2]
 ];
 var Q=new URLSearchParams(location.search);
 // ?p=pool / ?p=majlis / ?p=garden on the ad link: the page opens on the same kind of photo the ad showed
@@ -411,9 +422,9 @@ if(PA)HERO=HERO.filter(function(h){return h[4]===PA}).concat(HERO.filter(functio
 var slides=$('slides'),dots=$('dots'),lines=$('heroLines'),cur=0,timer;
 HERO.forEach(function(h,i){
   var s=document.createElement('div');s.className='slide'+(i?'':' on');
-  s.innerHTML='<img class="fp" src="img/'+h[0]+'.jpg" alt="'+h[3]+'" style="--fx:'+h[1]+'%;--fy:'+h[2]+'%"'+(i?'':' fetchpriority="high"')+'>';
+  s.innerHTML='<img class="fp" src="img/'+h[0]+'.jpg" alt="'+SEC[h[5]-1].name+'، '+h[3]+'" style="--fx:'+h[1]+'%;--fy:'+h[2]+'%"'+(i?'':' fetchpriority="high"')+'>';
   slides.appendChild(s);
-  var l=document.createElement('span');l.textContent=h[3];if(!i)l.className='on';lines.appendChild(l);
+  var l=document.createElement('span');l.innerHTML='<i class="sec-tag">'+SEC[h[5]-1].name+'</i>'+h[3];if(!i)l.className='on';lines.appendChild(l);
   var d=document.createElement('button');d.type='button';d.setAttribute('aria-label',h[3]);if(!i)d.className='on';d.onclick=function(){go(i,true)};dots.appendChild(d);
 });
 function go(i,user){[slides,lines,dots].forEach(function(c){c.children[cur].classList.remove('on')});cur=i;[slides,lines,dots].forEach(function(c){c.children[cur].classList.add('on')});if(user)restart()}
@@ -421,28 +432,41 @@ function restart(){clearInterval(timer);timer=setInterval(function(){go((cur+1)%
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)restart();
 window.__hero={stop:function(){clearInterval(timer)},go:go};
 
-/* Gallery */
+/* Section cards */
+var secs=$('secs');
+SEC.forEach(function(x,k){
+  var a=x.pics,img=function(p,big){return '<img class="fp" src="img/'+p[0]+(big?'.jpg':'-sm.jpg')+'" alt="'+x.name+'، '+p[3]+'" loading="lazy" style="--fx:'+p[1]+'%;--fy:'+p[2]+'%">'};
+  var c=document.createElement('article');c.className='sec';
+  c.innerHTML='<button class="sec-pics" type="button" aria-label="صور '+x.name+'"><span>'+img(a[0],1)+'<b class="sec-num">'+x.name+'</b></span><span>'+img(a[1])+'</span><span>'+img(a[2])+'<em>+'+(a.length-3)+' صورة</em></span></button>'
+   +'<div class="sec-body"><h3>'+x.name+'</h3><ul class="chips">'+x.chips.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'
+   +'<div class="sec-actions"><button class="btn btn-line" type="button" data-sec="'+k+'">الصور ('+a.length+')</button><a class="btn btn-dark" data-wa="'+x.name+'" href="https://wa.me/966531484424">احجز</a></div></div>';
+  secs.appendChild(c);
+  c.querySelector('.sec-pics').onclick=function(){openLB(lbList(k),0)};
+  c.querySelector('[data-sec]').onclick=function(){openLB(lbList(k),0)};
+});
+function lbList(k){return SEC[k].pics.map(function(p){return [p[0],p[1],p[2],SEC[k].name+' · '+p[3]]})}
+
+/* Gallery: one tab per section */
 var SHAPES_D=['big','tall','','','','wide','tall','wide',''],SHAPES_M=['big','tall','','','wide','',''];
-var CATS=[['all','الكل'],['pool','المسبح'],['out','الخارج'],['in','الداخل'],['kids','الأطفال']];
-var cat='all',list=[],bento=$('bento'),filters=$('filters'),allBtn=$('allBtn');
+var tab=0,list=[],bento=$('bento'),filters=$('filters'),allBtn=$('allBtn');
 function renderGallery(){
-  filters.innerHTML=CATS.map(function(c){return '<button class="filter'+(c[0]===cat?' on':'')+'" data-c="'+c[0]+'" type="button">'+c[1]+'</button>'}).join('');
-  list=P.filter(function(p){return cat==='all'||p[1]===cat});
-  var SH=innerWidth<700?SHAPES_M:SHAPES_D,show=cat==='all'?list.slice(0,SH.length):list;
+  filters.innerHTML=SEC.map(function(x,k){return '<button class="filter'+(k===tab?' on':'')+'" data-k="'+k+'" type="button" role="tab" aria-selected="'+(k===tab)+'">'+x.name+'</button>'}).join('');
+  list=lbList(tab);
+  var SH=innerWidth<700?SHAPES_M:SHAPES_D,show=SEC[tab].pics.slice(0,SH.length);
   bento.innerHTML=show.map(function(p,i){var sh=SH[i%SH.length];
-    return '<button class="tile '+sh+'" data-i="'+i+'" type="button"><img class="fp" src="img/'+p[0]+'-sm.jpg" srcset="img/'+p[0]+'-sm.jpg 720w, img/'+p[0]+'.jpg 1600w" sizes="'+(sh==='big'||sh==='wide'?'(max-width:700px) 100vw, 600px':'(max-width:700px) 50vw, 300px')+'" alt="'+p[4]+'" loading="lazy" style="--fx:'+p[2]+'%;--fy:'+p[3]+'%"><figcaption>'+p[4]+'</figcaption></button>'}).join('');
-  allBtn.textContent='كل الصور ('+P.length+')';
+    return '<button class="tile '+sh+'" data-i="'+i+'" type="button"><img class="fp" src="img/'+p[0]+'-sm.jpg" srcset="img/'+p[0]+'-sm.jpg 720w, img/'+p[0]+'.jpg 1600w" sizes="'+(sh==='big'||sh==='wide'?'(max-width:700px) 100vw, 600px':'(max-width:700px) 50vw, 300px')+'" alt="'+SEC[tab].name+'، '+p[3]+'" loading="lazy" style="--fx:'+p[1]+'%;--fy:'+p[2]+'%"><figcaption>'+p[3]+'</figcaption></button>'}).join('');
+  allBtn.textContent='كل صور '+SEC[tab].name+' ('+SEC[tab].pics.length+')';
 }
-filters.onclick=function(e){var b=e.target.closest('.filter');if(!b)return;cat=b.dataset.c;renderGallery()};
+filters.onclick=function(e){var b=e.target.closest('.filter');if(!b)return;tab=+b.dataset.k;renderGallery()};
 bento.onclick=function(e){var b=e.target.closest('.tile');if(b)openLB(list,+b.dataset.i)};
-allBtn.onclick=function(){openLB(P,0)};
+allBtn.onclick=function(){openLB(list,0)};
 var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(renderGallery,200)});
 renderGallery();
 
 /* Full-screen photo viewer: every photo uncropped */
 var lb=$('lb'),lbImg=$('lbImg'),L=[],li=0;
 function openLB(a,i){L=a;li=i;showLB();lb.classList.add('open');document.body.style.overflow='hidden'}
-function showLB(){var p=L[li];lbImg.src='img/'+p[0]+'.jpg';lbImg.alt=$('lbCap').textContent=p[4];$('lbCount').textContent=(li+1)+' / '+L.length;
+function showLB(){var p=L[li];lbImg.src='img/'+p[0]+'.jpg';lbImg.alt=$('lbCap').textContent=p[3];$('lbCount').textContent=(li+1)+' / '+L.length;
   [li+1,li-1].forEach(function(k){var q=L[(k+L.length)%L.length];if(q)new Image().src='img/'+q[0]+'.jpg'})}
 function step(d){li=(li+d+L.length)%L.length;showLB()}
 function closeLB(){lb.classList.remove('open');document.body.style.overflow=''}
