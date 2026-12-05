@@ -437,7 +437,7 @@ var secs=$('secs');
 SEC.forEach(function(x,k){
   var a=x.pics,img=function(p,big){return '<img class="fp" src="img/'+p[0]+(big?'.jpg':'-sm.jpg')+'" alt="'+x.name+'، '+p[3]+'" loading="lazy" style="--fx:'+p[1]+'%;--fy:'+p[2]+'%">'};
   var c=document.createElement('article');c.className='sec';
-  c.innerHTML='<button class="sec-pics" type="button" aria-label="صور '+x.name+'"><span>'+img(a[0],1)+'<b class="sec-num">'+x.name+'</b></span><span>'+img(a[1])+'</span><span>'+img(a[2])+'<em>+'+(a.length-3)+' صورة</em></span></button>'
+  c.innerHTML='<button class="sec-pics" type="button" aria-label="صور '+x.name+'"><span>'+img(a[0],1)+'<b class="sec-num">'+x.name+'</b></span><span>'+img(a[1])+'</span><span>'+img(a[2])+'<em>+'+(a.length-3)+(a.length-3<=10?' صور':' صورة')+'</em></span></button>'
    +'<div class="sec-body"><h3>'+x.name+'</h3><ul class="chips">'+x.chips.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'
    +'<div class="sec-actions"><button class="btn btn-line" type="button" data-sec="'+k+'">الصور ('+a.length+')</button><a class="btn btn-dark" data-wa="'+x.name+'" href="https://wa.me/966531484424">احجز</a></div></div>';
   secs.appendChild(c);
