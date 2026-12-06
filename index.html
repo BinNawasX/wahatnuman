@@ -122,6 +122,15 @@ section{padding:88px 0}
 .sec-body .chips{margin:0}
 .sec-actions{display:flex;gap:10px}
 .sec-actions .btn{flex:1 1 0;padding:13px 10px}
+/* max guests */
+.cap{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:var(--chip);border:1px solid var(--line)}
+.cap i{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#1d1405}
+.cap i svg{width:22px;height:22px}
+.cap b{display:block;font-family:var(--head);font-size:22px;line-height:1.2}
+.cap small{display:block;font-size:13px;color:var(--muted)}
+.price .guests{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
+.price .guests em,.price .guests i{font-style:normal}
+.price .guests svg{width:16px;height:16px;color:var(--eyebrow);flex:none}
 @media (min-width:760px){.secs{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.sec-pics{height:320px}.sec-body{padding:22px 24px 24px}.sec-body h3{font-size:28px}}
 /* hero: which section each photo is from */
 .hero-lines span{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
@@ -289,8 +298,8 @@ footer .brand{font-size:24px}
   <div class="wrap">
     <div class="sec-head"><h2>أسعار الشتاء</h2></div>
     <div class="prices">
-      <div class="price"><span>الاستراحة كاملة</span><b>500<small>ريال</small></b><a class="btn btn-dark" data-wa="الاستراحة كاملة" href="https://wa.me/966531484424">احجز</a></div>
-      <div class="price"><span>قسم واحد</span><b>300<small>ريال</small></b><a class="btn btn-dark" data-wa="قسم واحد" href="https://wa.me/966531484424">احجز</a></div>
+      <div class="price"><span>الاستراحة كاملة</span><b>500<small>ريال</small></b><span class="guests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg><em>حتى <i id="gAll"></i> ضيف</em></span><a class="btn btn-dark" data-wa="الاستراحة كاملة" href="https://wa.me/966531484424">احجز</a></div>
+      <div class="price"><span>قسم واحد</span><b>300<small>ريال</small></b><span class="guests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg><em>حتى <i id="gOne"></i> ضيف</em></span><a class="btn btn-dark" data-wa="قسم واحد" href="https://wa.me/966531484424">احجز</a></div>
     </div>
     <button class="btn btn-line share" id="share" type="button">أرسل المكان لأهلك</button>
   </div>
@@ -389,13 +398,14 @@ var $=function(id){return document.getElementById(id)};
 /* Photos by section. Sorted from the photographer's file numbers: 101744 to 101770 is قسم الإطلالة (section one)
    (red-roof house, pool with fountains), 101771 to 101824 is قسم الواحة (section two) (garden, outdoor majlis, blue pool).
    pool-blue is section two's pool from the previous site (same room as photo 101772). */
+/* Max guests shown on the site = seats counted in the photos x 1.3 (Hussam's rule) */
 var SEC=[
- {id:1,name:'قسم الإطلالة',chips:['مسبح بنوافير','مجلس','صالة','مطبخ','غرفة نوم','فرن حطب'],pics:[
+ {id:1,name:'قسم الإطلالة',seats:25,chips:['مسبح بنوافير','مجلس','صالة','مطبخ','غرفة نوم','فرن حطب'],pics:[
   ['pool-night',50,60,'المسبح'],['villa-majlis',58,55,'المجلس'],['villa-night',38,55,'الساحة بالليل'],
   ['pool-lounge',35,60,'جانب المسبح'],['terrace-day',30,55,'فرن الحطب'],['villa-courtyard',42,50,'الساحة بالنهار'],
   ['villa-day',45,50,'المبنى والمسبح'],['terrace-night',45,55,'الجلسة بالليل'],['villa-living',50,55,'الصالة'],
   ['villa-kitchen',40,55,'المطبخ'],['villa-majlis-wide',45,55,'المجلس'],['villa-bedroom',68,55,'غرفة النوم']]},
- {id:2,name:'قسم الواحة',chips:['مسبح داخلي','مجالس خارجية','مجلس داخلي','مطبخ خارجي','ملعب كرة','ألعاب أطفال','غرفة نوم'],pics:[
+ {id:2,name:'قسم الواحة',seats:30,chips:['مسبح داخلي','مجالس خارجية','مجلس داخلي','مطبخ خارجي','ملعب كرة','ألعاب أطفال','غرفة نوم'],pics:[
   ['palm-majlis',50,60,'مجلس النخيل'],['pool-blue',50,60,'المسبح'],['tent-majlis',42,55,'المجلس الخارجي'],
   ['daybed',60,60,'الكنبة'],['garden-swing',20,60,'المراجيح'],['football',50,55,'الملعب'],
   ['garden-hill',50,55,'الحديقة'],['oven-stage',50,55,'جلسة الفرن'],['outdoor-kitchen',45,55,'المطبخ الخارجي'],
@@ -433,17 +443,19 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)restart();
 window.__hero={stop:function(){clearInterval(timer)},go:go};
 
 /* Section cards */
+SEC.forEach(function(x){x.guests=Math.round(x.seats*1.3)});
 var secs=$('secs');
 SEC.forEach(function(x,k){
   var a=x.pics,img=function(p,big){return '<img class="fp" src="img/'+p[0]+(big?'.jpg':'-sm.jpg')+'" alt="'+x.name+'، '+p[3]+'" loading="lazy" style="--fx:'+p[1]+'%;--fy:'+p[2]+'%">'};
   var c=document.createElement('article');c.className='sec';
   c.innerHTML='<button class="sec-pics" type="button" aria-label="صور '+x.name+'"><span>'+img(a[0],1)+'<b class="sec-num">'+x.name+'</b></span><span>'+img(a[1])+'</span><span>'+img(a[2])+'<em>+'+(a.length-3)+(a.length-3<=10?' صور':' صورة')+'</em></span></button>'
-   +'<div class="sec-body"><h3>'+x.name+'</h3><ul class="chips">'+x.chips.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'
+   +'<div class="sec-body"><h3>'+x.name+'</h3><div class="cap"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg></i><div><b>حتى '+x.guests+' ضيف</b><small>عدد الضيوف الأقصى</small></div></div><ul class="chips">'+x.chips.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'
    +'<div class="sec-actions"><button class="btn btn-line" type="button" data-sec="'+k+'">الصور ('+a.length+')</button><a class="btn btn-dark" data-wa="'+x.name+'" href="https://wa.me/966531484424">احجز</a></div></div>';
   secs.appendChild(c);
   c.querySelector('.sec-pics').onclick=function(){openLB(lbList(k),0)};
   c.querySelector('[data-sec]').onclick=function(){openLB(lbList(k),0)};
 });
+$('gAll').textContent=SEC[0].guests+SEC[1].guests;$('gOne').textContent=SEC[0].guests+' أو '+SEC[1].guests;
 function lbList(k){return SEC[k].pics.map(function(p){return [p[0],p[1],p[2],SEC[k].name+' · '+p[3]]})}
 
 /* Gallery: one tab per section */
