@@ -398,14 +398,14 @@ var $=function(id){return document.getElementById(id)};
 /* Photos by section. Sorted from the photographer's file numbers: 101744 to 101770 is قسم الإطلالة (section one)
    (red-roof house, pool with fountains), 101771 to 101824 is قسم الواحة (section two) (garden, outdoor majlis, blue pool).
    pool-blue is section two's pool from the previous site (same room as photo 101772). */
-/* Max guests shown on the site = seats counted in the photos x 1.3 (Hussam's rule) */
+/* Max guests per section, from Hussam (6 Dec): قسم الإطلالة 50, قسم الواحة 70 */
 var SEC=[
- {id:1,name:'قسم الإطلالة',seats:25,chips:['مسبح بنوافير','مجلس','صالة','مطبخ','غرفة نوم','فرن حطب'],pics:[
+ {id:1,name:'قسم الإطلالة',guests:50,chips:['مسبح بنوافير','مجلس','صالة','مطبخ','غرفة نوم','فرن حطب'],pics:[
   ['pool-night',50,60,'المسبح'],['villa-majlis',58,55,'المجلس'],['villa-night',38,55,'الساحة بالليل'],
   ['pool-lounge',35,60,'جانب المسبح'],['terrace-day',30,55,'فرن الحطب'],['villa-courtyard',42,50,'الساحة بالنهار'],
   ['villa-day',45,50,'المبنى والمسبح'],['terrace-night',45,55,'الجلسة بالليل'],['villa-living',50,55,'الصالة'],
   ['villa-kitchen',40,55,'المطبخ'],['villa-majlis-wide',45,55,'المجلس'],['villa-bedroom',68,55,'غرفة النوم']]},
- {id:2,name:'قسم الواحة',seats:30,chips:['مسبح داخلي','مجالس خارجية','مجلس داخلي','مطبخ خارجي','ملعب كرة','ألعاب أطفال','غرفة نوم'],pics:[
+ {id:2,name:'قسم الواحة',guests:70,chips:['مسبح داخلي','مجالس خارجية','مجلس داخلي','مطبخ خارجي','ملعب كرة','ألعاب أطفال','غرفة نوم'],pics:[
   ['palm-majlis',50,60,'مجلس النخيل'],['pool-blue',50,60,'المسبح'],['tent-majlis',42,55,'المجلس الخارجي'],
   ['daybed',60,60,'الكنبة'],['garden-swing',20,60,'المراجيح'],['football',50,55,'الملعب'],
   ['garden-hill',50,55,'الحديقة'],['oven-stage',50,55,'جلسة الفرن'],['outdoor-kitchen',45,55,'المطبخ الخارجي'],
@@ -443,7 +443,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)restart();
 window.__hero={stop:function(){clearInterval(timer)},go:go};
 
 /* Section cards */
-SEC.forEach(function(x){x.guests=Math.round(x.seats*1.3)});
 var secs=$('secs');
 SEC.forEach(function(x,k){
   var a=x.pics,img=function(p,big){return '<img class="fp" src="img/'+p[0]+(big?'.jpg':'-sm.jpg')+'" alt="'+x.name+'، '+p[3]+'" loading="lazy" style="--fx:'+p[1]+'%;--fy:'+p[2]+'%">'};
